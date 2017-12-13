@@ -30,7 +30,7 @@ NOTE: make sure your IAM credentials has the policy it needs to access your acco
 
 6. BONUS ROUND: Make sure the log streams (stdin,stdout, stderr) are flowing to cloudwatch like normal. ie. keep an eye out for a wild container in Grafana
 ![](https://imgur.com/DQddxQQ)
-[Imgur](https://i.imgur.com/OhyU7as.jpg)
+![Imgur](https://i.imgur.com/OhyU7as.jpg)
 
 
 
