@@ -1,0 +1,38 @@
+Welcome to the kube-fluentd-cloudwatch wiki!
+
+While there are a whole lot of steps to get from there to here...
+![k8s-info](https://imgur.com/i8orFIn)
+
+It started by getting minikube running on my laptop only to realize my company laptop was hardened down so no virtualization was authorized---and my personal laptop was well... let's just say I know I need an upgrade, it's ancient... 
+so, AWS to the rescue!
+
+### Methodology
+1. Spin-up 3 Identical Ec2 instances running the same version of Ubuntu 16.04 Xenial LTS
+![](https://imgur.com/RLH4XZw)
+![](https://imgur.com/tiyEBtO)
+
+2. Follow the "Bootstrapping Clusters with kubeadm" documentation here https://kubernetes.io/docs/setup/independent/install-kubeadm/
+After the cluster master was up, I chose to use Calico for the network policy and then joined both other nodes to the master.
+![](https://imgur.com/dNtyCCd)
+
+
+4. Prepare docker image and configs for running FluentD container to aggregate all logs to Cloudwatch Logs (kube-fluentd-cloudwatch) NOTE: the actual docker image uses the sidecar concept to stream logs to Cloudwatch Logs via Fluentd
+https://kubernetes.io/docs/concepts/cluster-administration/logging/#streaming-sidecar-container
+
+5. kubectl apply -f . and hope for the best :100: 
+Here we can see our containers now running in my default namespace kube-system by running "kubectl get pods --all-namespaces" from the master node. Each node now has a fluentd container instance running and began sending logs right away.
+![](https://imgur.com/5D1igSf)
+
+NOTE: make sure your IAM credentials has the policy it needs to access your account, cloudwatch, cloudwatch logs etc in order to generate the log groups and log streams dynamically as new containers are run. Here we can parse the logs and also create metrics from metric filters on the logs for each log group and stream.
+![](https://imgur.com/GQmppYY)
+![](https://imgur.com/HM17DC7)
+![](https://imgur.com/PGwUFSg)
+
+6. BONUS ROUND: Make sure the log streams (stdin,stdout, stderr) are flowing to cloudwatch like normal. ie. keep an eye out for a wild container in Grafana
+![](https://imgur.com/DQddxQQ)
+![](https://imgur.com/OhyU7as)
+
+
+
+
+
