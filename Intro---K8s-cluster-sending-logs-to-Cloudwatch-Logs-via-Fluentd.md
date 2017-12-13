@@ -24,11 +24,12 @@ Here we can see our containers now running in my default namespace kube-system b
 ![](https://imgur.com/5D1igSf)
 
 NOTE: make sure your IAM credentials has the policy it needs to access your account, cloudwatch, cloudwatch logs etc in order to generate the log groups and log streams dynamically as new containers are run. Here we can parse the logs and also create metrics from metric filters on the logs for each log group and stream.
-![](https://imgur.com/GQmppYY)
-![](https://imgur.com/HM17DC7)
-![](https://imgur.com/PGwUFSg)
+![FullImage](https://i.imgur.com/GQmppYY.jpg)[FullImage](https://i.imgur.com/GQmppYY.jpg)
+![FullImage](https://i.imgur.com/HM17DC7.jpg)
+![FullImage](https://i.imgur.com/PGwUFSg.jpg)
 
 6. BONUS ROUND: Make sure the log streams (stdin,stdout, stderr) are flowing to cloudwatch like normal. ie. keep an eye out for a wild container in Grafana
+
 [FullImage](https://i.imgur.com/DQddxQQ.jpg)
 ![FullImage](https://i.imgur.com/DQddxQQ.jpg)
 [FullImage](https://i.imgur.com/OhyU7as.jpg)
