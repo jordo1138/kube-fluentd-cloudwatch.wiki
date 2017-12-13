@@ -17,11 +17,11 @@ After the cluster master was up, I chose to use Calico for the network policy an
 [FullImage](https://i.imgur.com/dNtyCCd.jpg)![FullImage](https://i.imgur.com/dNtyCCd.jpg)
 
 
-4. Prepare docker image and configs for running FluentD pods to aggregate all logs to Cloudwatch Logs (kube-fluentd-cloudwatch) NOTE: the actual docker container image uses the sidecar concept to stream logs to Cloudwatch Logs via Fluentd
+3. Prepare docker image and configs for running FluentD pods to aggregate all logs to Cloudwatch Logs (kube-fluentd-cloudwatch) NOTE: the actual docker container image uses the sidecar concept to stream logs to Cloudwatch Logs via Fluentd
 https://kubernetes.io/docs/concepts/cluster-administration/logging/#streaming-sidecar-container
 The fluentd pod will run again for each additional node joined to the cluster in order to collect log streams from each new node.
 
-5. kubectl apply -f . and hope for the best :100: 
+4. kubectl apply -f . and hope for the best :100: 
 Here we can see our containers now running in my default namespace kube-system by running "kubectl get pods --all-namespaces" from the master node. Each node now has a fluentd container instance running and began sending logs right away.
 [FullImage](https://i.imgur.com/5D1igSf.jpg) ![FullImage](https://i.imgur.com/5D1igSf.jpg)
 
@@ -30,7 +30,7 @@ NOTE: make sure your IAM credentials has the policy it needs to access your acco
 [FullImage](https://i.imgur.com/HM17DC7.jpg)![FullImage](https://i.imgur.com/HM17DC7.jpg)
 [FullImage](https://i.imgur.com/PGwUFSg.jpg)![FullImage](https://i.imgur.com/PGwUFSg.jpg)
 
-6. BONUS ROUND: Make sure the log streams (stdin,stdout, stderr) are flowing to cloudwatch like normal. ie. keep an eye out for a wild container in Grafana
+5. BONUS ROUND: Make sure the log streams (stdin,stdout, stderr) are flowing to cloudwatch like normal. ie. keep an eye out for a wild container in Grafana
 
 [FullImage](https://i.imgur.com/DQddxQQ.jpg)
 ![FullImage](https://i.imgur.com/DQddxQQ.jpg)
