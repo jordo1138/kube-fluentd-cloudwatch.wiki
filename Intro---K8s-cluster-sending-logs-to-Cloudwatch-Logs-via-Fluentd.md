@@ -1,7 +1,7 @@
 Welcome to the kube-fluentd-cloudwatch wiki!
 
 While there are a whole lot of steps to get from there to here...
-![k8s-info](https://imgur.com/i8orFIn)
+![k8s-info](https://i.imgur.com/i8orFIn.jpg)
 
 It started by getting minikube running on my laptop only to realize my company laptop was hardened down so no virtualization was authorized---and my personal laptop was well... let's just say I know I need an upgrade, it's ancient... 
 so, **AWS to the rescue!**
