@@ -9,16 +9,17 @@ so, **AWS to the rescue!**
 ### Methodology
 1. Spin-up 3 Identical Ec2 instances running the same version of Ubuntu 16.04 Xenial LTS
 [FullImage](https://i.imgur.com/RLH4XZw.jpg)![FullImage](https://i.imgur.com/RLH4XZw.jpg)
-[FullImage](https://i.imgur.com/tiyEBtO.jpg)![FullImage](https://i.imgur.com/tiyEBtO.jpg)
+[FullImage](https://i.imgur.com/tiyEBtO.jpg)
+![FullImage](https://i.imgur.com/tiyEBtO.jpg)
 
 2. Follow the "Bootstrapping Clusters with kubeadm" documentation here https://kubernetes.io/docs/setup/independent/install-kubeadm/
 After the cluster master was up, I chose to use Calico for the network policy and then joined both other nodes to the master.
 [FullImage](https://i.imgur.com/dNtyCCd.jpg)![FullImage](https://i.imgur.com/dNtyCCd.jpg)
 
 
-4. Prepare docker image and configs for running FluentD container to aggregate all logs to Cloudwatch Logs (kube-fluentd-cloudwatch) NOTE: the actual docker image uses the sidecar concept to stream logs to Cloudwatch Logs via Fluentd
+4. Prepare docker image and configs for running FluentD pods to aggregate all logs to Cloudwatch Logs (kube-fluentd-cloudwatch) NOTE: the actual docker container image uses the sidecar concept to stream logs to Cloudwatch Logs via Fluentd
 https://kubernetes.io/docs/concepts/cluster-administration/logging/#streaming-sidecar-container
-The fluentd container will run again for each additional node joined to the cluster in order to collect log streams from each new node.
+The fluentd pod will run again for each additional node joined to the cluster in order to collect log streams from each new node.
 
 5. kubectl apply -f . and hope for the best :100: 
 Here we can see our containers now running in my default namespace kube-system by running "kubectl get pods --all-namespaces" from the master node. Each node now has a fluentd container instance running and began sending logs right away.
